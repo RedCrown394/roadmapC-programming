@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Programming Learning Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .roadmap-line {
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+            width: 4px;
+        }
+        .completed {
+            background-color: #10b981;
+            border-color: #10b981;
+        }
+        .current {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .topic-card {
+            transition: all 0.3s ease;
+        }
+        .topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">🚀 C# Programming Roadmap</h1>
+            <p class="text-lg text-gray-600 mb-6">Your complete journey from beginner to C# developer</p>
+            <div class="bg-white rounded-lg p-6 shadow-lg max-w-md mx-auto">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-700">Progress</span>
+                    <span class="text-sm font-medium text-blue-600" id="progress-text">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="progress-bar bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-2" id="completed-topics">0 of 24 topics completed</p>
+            </div>
+        </div>
+
+        <!-- Roadmap -->
+        <div class="max-w-4xl mx-auto relative">
+            <!-- Central Line -->
+            <div class="roadmap-line absolute left-1/2 transform -translate-x-1/2 h-full"></div>
+
+            <!-- Phase 1: Getting Started -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-blue-600 bg-white px-4 py-2 rounded-full inline-block shadow-md">
+                        📚 Phase 1: Getting Started (Weeks 1-2)
+                    </h2>
+                </div>
+
+                <!-- Topic 1 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="1">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(1)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">What is Programming?</h3>
+                            <p class="text-gray-600 text-sm mb-3">Understanding computers, software, and how programs work</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-1">
+                                <strong>What you'll learn:</strong> How computers think in binary, what software is, how programs give instructions to computers, and why programming languages exist. You'll understand the difference between hardware and software, and see how everyday apps are built.
+                                <br><br><strong>Why it matters:</strong> This foundation helps you think like a programmer and understand what happens when you write code.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Beginner</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">1-2 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-1">
+                        <span class="text-white font-bold text-sm">1</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <!-- Topic 2 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="2">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-2">
+                        <span class="text-white font-bold text-sm">2</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(2)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Introduction to C#</h3>
+                            <p class="text-gray-600 text-sm mb-3">What is C#, its history, and why it's popular</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-2">
+                                <strong>What you'll learn:</strong> C# was created by Microsoft in 2000. It's used to build websites, desktop apps, mobile apps, and games. You'll learn about .NET framework, why C# is beginner-friendly, and what makes it different from other languages.
+                                <br><br><strong>Why it matters:</strong> Understanding C#'s strengths helps you see what you can build and why millions of developers choose it.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Beginner</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">1 day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 3 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="3">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(3)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Setting Up Development Environment</h3>
+                            <p class="text-gray-600 text-sm mb-3">Installing Visual Studio, creating your first project</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-3">
+                                <strong>What you'll learn:</strong> Download and install Visual Studio Community (free), understand the interface, create a new Console Application project, explore Solution Explorer, and learn about IntelliSense (code suggestions).
+                                <br><br><strong>Why it matters:</strong> A good development environment makes coding easier and helps you catch mistakes early.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Beginner</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">2-3 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-3">
+                        <span class="text-white font-bold text-sm">3</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <!-- Topic 4 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="4">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-4">
+                        <span class="text-white font-bold text-sm">4</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(4)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Your First C# Program</h3>
+                            <p class="text-gray-600 text-sm mb-3">Writing "Hello World" and understanding basic structure</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-4">
+                                <strong>What you'll learn:</strong> Write Console.WriteLine("Hello World!"), understand namespaces, the Main method, semicolons, and curly braces. Learn how to run your program and see output in the console.
+                                <br><br><strong>Why it matters:</strong> This is your first real program! You'll understand the basic structure that every C# program follows.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Beginner</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">2-3 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Basic Concepts -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-purple-600 bg-white px-4 py-2 rounded-full inline-block shadow-md">
+                        🔧 Phase 2: Basic Concepts (Weeks 3-6)
+                    </h2>
+                </div>
+
+                <!-- Topics 5-12 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="5">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(5)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Variables and Data Types</h3>
+                            <p class="text-gray-600 text-sm mb-3">int, string, bool, double - storing different types of data</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-5">
+                                <strong>What you'll learn:</strong> Create variables to store numbers (int, double), text (string), and true/false values (bool). Learn naming rules, declaring vs initializing, and when to use each type. Practice with examples like storing age, name, and whether someone is a student.
+                                <br><br><strong>Why it matters:</strong> Variables are like containers that hold your data. Every program needs to store and work with information.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">3-4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-5">
+                        <span class="text-white font-bold text-sm">5</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="6">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-6">
+                        <span class="text-white font-bold text-sm">6</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(6)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Basic Input/Output</h3>
+                            <p class="text-gray-600 text-sm mb-3">Console.WriteLine(), Console.ReadLine() - talking to users</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-6">
+                                <strong>What you'll learn:</strong> Display messages to users with Console.WriteLine(), get user input with Console.ReadLine(), convert text to numbers, and create interactive programs that ask questions and respond to answers.
+                                <br><br><strong>Why it matters:</strong> This makes your programs interactive! Users can provide information and see results, making your programs actually useful.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">2-3 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="7">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(7)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Operators</h3>
+                            <p class="text-gray-600 text-sm mb-3">Math (+, -, *, /), comparison (==, !=, <, >), logical (&&, ||)</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-7">
+                                <strong>What you'll learn:</strong> Perform calculations with +, -, *, /, %. Compare values with ==, !=, <, >, <=, >=. Combine conditions with && (and), || (or), ! (not). Understand operator precedence and use parentheses for clarity.
+                                <br><br><strong>Why it matters:</strong> Operators let you perform calculations and make comparisons - essential for any program that processes data or makes decisions.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">3-4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-7">
+                        <span class="text-white font-bold text-sm">7</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="8">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-8">
+                        <span class="text-white font-bold text-sm">8</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(8)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Conditional Statements</h3>
+                            <p class="text-gray-600 text-sm mb-3">if, else if, else, switch - making decisions in code</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-8">
+                                <strong>What you'll learn:</strong> Make your program choose different paths with if statements. Handle multiple conditions with else if and else. Use switch statements for multiple specific values. Create programs that respond differently based on user input or data.
+                                <br><br><strong>Why it matters:</strong> This is where your programs become smart! They can make decisions and respond differently to different situations, just like humans do.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">4-5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="9">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(9)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Loops</h3>
+                            <p class="text-gray-600 text-sm mb-3">for, while, do-while - repeating actions efficiently</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-9">
+                                <strong>What you'll learn:</strong> Use for loops when you know how many times to repeat. Use while loops when you repeat until a condition changes. Use do-while when you want to run at least once. Avoid infinite loops and use break/continue statements.
+                                <br><br><strong>Why it matters:</strong> Loops save you from writing the same code hundreds of times. They're essential for processing lists of data or repeating tasks.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">5-6 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-9">
+                        <span class="text-white font-bold text-sm">9</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="10">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-10">
+                        <span class="text-white font-bold text-sm">10</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(10)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Arrays</h3>
+                            <p class="text-gray-600 text-sm mb-3">Storing multiple values in one variable, accessing by index</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-10">
+                                <strong>What you'll learn:</strong> Create arrays to store multiple values of the same type. Access elements using index numbers (starting from 0). Use Length property, loop through arrays, and understand multi-dimensional arrays. Practice with examples like storing student grades or shopping lists.
+                                <br><br><strong>Why it matters:</strong> Arrays let you work with collections of data efficiently. Instead of creating 100 separate variables, you can use one array with 100 elements.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">4-5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="11">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(11)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Methods/Functions</h3>
+                            <p class="text-gray-600 text-sm mb-3">Creating reusable code blocks, parameters, return values</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-11">
+                                <strong>What you'll learn:</strong> Create methods to organize code into reusable blocks. Pass data to methods using parameters. Return results from methods. Understand method signatures, overloading, and the difference between static and instance methods.
+                                <br><br><strong>Why it matters:</strong> Methods help you organize code, avoid repetition, and make programs easier to understand and maintain. They're like recipes you can use over and over.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Essential</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">5-6 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-11">
+                        <span class="text-white font-bold text-sm">11</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="12">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-12">
+                        <span class="text-white font-bold text-sm">12</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(12)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">String Manipulation</h3>
+                            <p class="text-gray-600 text-sm mb-3">Working with text: Length, Substring, Replace, Split</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-12">
+                                <strong>What you'll learn:</strong> Get string length, extract parts with Substring(), replace text with Replace(), split strings into arrays with Split(), join strings, and format text. Learn about string interpolation and StringBuilder for efficiency.
+                                <br><br><strong>Why it matters:</strong> Most programs work with text data. These skills let you process names, addresses, file contents, and user input effectively.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Important</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">3-4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Object-Oriented Programming -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-pink-600 bg-white px-4 py-2 rounded-full inline-block shadow-md">
+                        🏗️ Phase 3: Object-Oriented Programming (Weeks 7-10)
+                    </h2>
+                </div>
+
+                <!-- Topics 13-18 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="13">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(13)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Classes and Objects</h3>
+                            <p class="text-gray-600 text-sm mb-3">Understanding blueprints (classes) and instances (objects)</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-13">
+                                <strong>What you'll learn:</strong> Create classes as blueprints for objects. Understand the difference between a class (like a car blueprint) and an object (like your actual car). Create multiple objects from one class, each with their own data.
+                                <br><br><strong>Why it matters:</strong> Object-oriented programming helps you model real-world things in code. It's how modern software is built and makes complex programs manageable.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Advanced</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">6-7 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-13">
+                        <span class="text-white font-bold text-sm">13</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="14">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-14">
+                        <span class="text-white font-bold text-sm">14</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(14)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Properties and Fields</h3>
+                            <p class="text-gray-600 text-sm mb-3">Storing data in objects, getters and setters</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-14">
+                                <strong>What you'll learn:</strong> Store data in objects using fields and properties. Control access to data with get and set accessors. Understand auto-implemented properties and when to use validation in setters.
+                                <br><br><strong>Why it matters:</strong> Properties let you control how data is accessed and modified in your objects, ensuring data stays valid and secure.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Advanced</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">4-5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="15">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(15)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Constructors</h3>
+                            <p class="text-gray-600 text-sm mb-3">Special methods that run when creating objects</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-15">
+                                <strong>What you'll learn:</strong> Create constructors to initialize objects when they're created. Use parameters to set initial values. Understand default constructors, parameterized constructors, and constructor overloading.
+                                <br><br><strong>Why it matters:</strong> Constructors ensure your objects start with valid data. They're like setting up a new phone with your preferences when you first turn it on.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Advanced</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">3-4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-15">
+                        <span class="text-white font-bold text-sm">15</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="16">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-16">
+                        <span class="text-white font-bold text-sm">16</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(16)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Inheritance</h3>
+                            <p class="text-gray-600 text-sm mb-3">Creating classes based on other classes, parent-child relationships</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-16">
+                                <strong>What you'll learn:</strong> Create child classes that inherit properties and methods from parent classes. Use the "base" keyword to access parent functionality. Understand when to use inheritance vs composition. Practice with examples like Animal → Dog → Labrador hierarchies.
+                                <br><br><strong>Why it matters:</strong> Inheritance lets you reuse code and create logical relationships between classes. It's like how a sports car inherits features from a general car but adds its own special abilities.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Advanced</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">5-6 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="17">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(17)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Encapsulation</h3>
+                            <p class="text-gray-600 text-sm mb-3">Public, private, protected - controlling access to code</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-17">
+                                <strong>What you'll learn:</strong> Control access to your class members using public, private, protected, and internal keywords. Hide implementation details while exposing only what's necessary. Create clean interfaces for your classes and protect data integrity.
+                                <br><br><strong>Why it matters:</strong> Encapsulation is like having locks on your house - you control who can access what. It prevents bugs, makes code easier to maintain, and protects sensitive data from being changed incorrectly.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Advanced</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">4-5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-17">
+                        <span class="text-white font-bold text-sm">17</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="18">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-18">
+                        <span class="text-white font-bold text-sm">18</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(18)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Polymorphism</h3>
+                            <p class="text-gray-600 text-sm mb-3">Virtual methods, overriding - same method, different behaviors</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-18">
+                                <strong>What you'll learn:</strong> Create virtual methods in parent classes and override them in child classes. Use abstract classes and interfaces. Understand how the same method call can produce different behaviors depending on the object type. Learn about method overloading vs overriding.
+                                <br><br><strong>Why it matters:</strong> Polymorphism lets you write flexible code that works with different types of objects. It's like having a "play" button that works differently for music, videos, and games, but you use the same button for all.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Advanced</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">5-6 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4: Advanced Topics -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-orange-600 bg-white px-4 py-2 rounded-full inline-block shadow-md">
+                        🚀 Phase 4: Advanced Topics (Weeks 11-12)
+                    </h2>
+                </div>
+
+                <!-- Topics 19-24 -->
+                <div class="flex items-center mb-8 topic-item" data-topic="19">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(19)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Collections (Lists, Dictionaries)</h3>
+                            <p class="text-gray-600 text-sm mb-3">Dynamic arrays and key-value pairs for flexible data storage</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-19">
+                                <strong>What you'll learn:</strong> Use List&lt;T&gt; for dynamic arrays that can grow and shrink. Use Dictionary&lt;TKey, TValue&gt; for key-value pairs like phone books. Learn about HashSet, Queue, Stack, and when to use each collection type. Master Add, Remove, Contains, and iteration methods.
+                                <br><br><strong>Why it matters:</strong> Collections are essential for real applications. Lists store shopping carts, dictionaries store user preferences, and sets track unique visitors. They're more flexible and powerful than basic arrays.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Practical</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">4-5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-19">
+                        <span class="text-white font-bold text-sm">19</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="20">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-20">
+                        <span class="text-white font-bold text-sm">20</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(20)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Exception Handling</h3>
+                            <p class="text-gray-600 text-sm mb-3">try-catch-finally - handling errors gracefully</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-20">
+                                <strong>What you'll learn:</strong> Use try-catch blocks to handle errors without crashing your program. Learn about different exception types like ArgumentException, FileNotFoundException, and DivideByZeroException. Use finally blocks for cleanup code and understand when to throw your own exceptions.
+                                <br><br><strong>Why it matters:</strong> Real programs encounter errors - files don't exist, networks fail, users enter invalid data. Exception handling keeps your program running smoothly and provides helpful error messages instead of mysterious crashes.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Practical</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">3-4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="21">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(21)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">File I/O</h3>
+                            <p class="text-gray-600 text-sm mb-3">Reading from and writing to files on your computer</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-21">
+                                <strong>What you'll learn:</strong> Read text files with File.ReadAllText() and StreamReader. Write files with File.WriteAllText() and StreamWriter. Work with file paths, check if files exist, and handle file permissions. Learn about different file formats and encoding.
+                                <br><br><strong>Why it matters:</strong> Most applications need to save and load data - user settings, game saves, documents, logs. File I/O lets your programs persist data between runs and share information with other applications.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Practical</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">3-4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-21">
+                        <span class="text-white font-bold text-sm">21</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="22">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-22">
+                        <span class="text-white font-bold text-sm">22</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(22)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">LINQ Basics</h3>
+                            <p class="text-gray-600 text-sm mb-3">Language Integrated Query - powerful way to search and filter data</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-22">
+                                <strong>What you'll learn:</strong> Use LINQ to query collections with Where(), Select(), OrderBy(), and GroupBy(). Learn method syntax vs query syntax. Filter lists, transform data, find specific items, and perform aggregations like Sum(), Count(), and Average(). Work with both simple and complex data.
+                                <br><br><strong>Why it matters:</strong> LINQ makes data manipulation incredibly powerful and readable. Instead of writing complex loops, you can filter a list of customers by city, sort products by price, or find the average age of users in just one line of code.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Practical</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">4-5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="23">
+                    <div class="w-1/2 pr-8 text-right">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(23)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Debugging Techniques</h3>
+                            <p class="text-gray-600 text-sm mb-3">Finding and fixing bugs, using breakpoints and debugging tools</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-23">
+                                <strong>What you'll learn:</strong> Set breakpoints to pause program execution and inspect variables. Use the debugger to step through code line by line. Read error messages and stack traces effectively. Use Console.WriteLine() for simple debugging and learn about the Watch window and Immediate window in Visual Studio.
+                                <br><br><strong>Why it matters:</strong> Every programmer writes bugs - it's normal! Debugging skills help you find and fix problems quickly. Good debugging saves hours of frustration and makes you a much more effective developer.
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Practical</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">2-3 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-23">
+                        <span class="text-white font-bold text-sm">23</span>
+                    </div>
+                    <div class="w-1/2 pl-8"></div>
+                </div>
+
+                <div class="flex items-center mb-8 topic-item" data-topic="24">
+                    <div class="w-1/2 pr-8"></div>
+                    <div class="w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle" id="circle-24">
+                        <span class="text-white font-bold text-sm">24</span>
+                    </div>
+                    <div class="w-1/2 pl-8">
+                        <div class="topic-card bg-white p-6 rounded-lg shadow-md cursor-pointer" onclick="toggleTopic(24)">
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Final Project Planning</h3>
+                            <p class="text-gray-600 text-sm mb-3">Putting it all together - plan and build your first real application</p>
+                            <div class="text-xs text-gray-500 mb-3 hidden topic-description" id="desc-24">
+                                <strong>What you'll learn:</strong> Choose a project that interests you - a task manager, simple game, expense tracker, or library system. Plan your application structure, identify required classes and methods, and break the project into manageable steps. Apply all the concepts you've learned in a real application.
+                                <br><br><strong>Why it matters:</strong> This is where everything clicks! Building a complete project from scratch shows you're ready to create real applications. It's your portfolio piece and proof that you can solve problems with code.
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="bg-gold-100 text-gold-800 px-2 py-1 rounded text-xs bg-yellow-100 text-yellow-800">Capstone</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Ongoing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Learning Resources -->
+        <div class="mt-16 bg-white rounded-lg shadow-lg p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">📚 Recommended Learning Resources</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-800 mb-2">Microsoft Learn</h4>
+                    <p class="text-sm text-gray-600">Free official tutorials and documentation from Microsoft</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-green-800 mb-2">C# Programming Yellow Book</h4>
+                    <p class="text-sm text-gray-600">Free beginner-friendly book by Rob Miles</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-purple-800 mb-2">Visual Studio Community</h4>
+                    <p class="text-sm text-gray-600">Free IDE with excellent debugging and IntelliSense</p>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-orange-800 mb-2">YouTube Channels</h4>
+                    <p class="text-sm text-gray-600">Programming with Mosh, Derek Banas, Brackeys</p>
+                </div>
+                <div class="bg-pink-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-pink-800 mb-2">Practice Platforms</h4>
+                    <p class="text-sm text-gray-600">HackerRank, LeetCode, Codewars for coding practice</p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-indigo-800 mb-2">Stack Overflow</h4>
+                    <p class="text-sm text-gray-600">Community Q&A for when you get stuck</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let completedTopics = new Set();
+        const totalTopics = 24;
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('csharp-roadmap-progress');
+            if (saved) {
+                const savedArray = JSON.parse(saved);
+                completedTopics = new Set(savedArray);
+                
+                // Update UI for loaded progress
+                for (let topicNumber of completedTopics) {
+                    const circle = document.getElementById(`circle-${topicNumber}`);
+                    if (circle) {
+                        circle.className = 'w-8 h-8 bg-green-500 border-4 border-white rounded-full flex items-center justify-center topic-circle completed';
+                    }
+                }
+            }
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const progressArray = Array.from(completedTopics);
+            localStorage.setItem('csharp-roadmap-progress', JSON.stringify(progressArray));
+        }
+
+        function toggleTopic(topicNumber) {
+            const circle = document.getElementById(`circle-${topicNumber}`);
+            const description = document.getElementById(`desc-${topicNumber}`);
+            
+            // Toggle description visibility
+            if (description) {
+                description.classList.toggle('hidden');
+            }
+            
+            if (completedTopics.has(topicNumber)) {
+                // Mark as incomplete
+                completedTopics.delete(topicNumber);
+                circle.className = 'w-8 h-8 bg-gray-300 border-4 border-white rounded-full flex items-center justify-center topic-circle';
+            } else {
+                // Mark as complete
+                completedTopics.add(topicNumber);
+                circle.className = 'w-8 h-8 bg-green-500 border-4 border-white rounded-full flex items-center justify-center topic-circle completed';
+            }
+            
+            saveProgress();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const completed = completedTopics.size;
+            const percentage = Math.round((completed / totalTopics) * 100);
+            
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${percentage}%`;
+            document.getElementById('completed-topics').textContent = `${completed} of ${totalTopics} topics completed`;
+            
+            // Update current topic indicator
+            if (completed < totalTopics) {
+                // Remove current class from all circles first
+                document.querySelectorAll('.topic-circle').forEach(circle => {
+                    circle.classList.remove('current');
+                });
+                
+                // Find next incomplete topic
+                for (let i = 1; i <= totalTopics; i++) {
+                    if (!completedTopics.has(i)) {
+                        const nextCircle = document.getElementById(`circle-${i}`);
+                        if (nextCircle && !completedTopics.has(i)) {
+                            nextCircle.classList.add('current');
+                        }
+                        break;
+                    }
+                }
+            } else {
+                // Remove current class from all circles when all complete
+                document.querySelectorAll('.topic-circle').forEach(circle => {
+                    circle.classList.remove('current');
+                });
+            }
+            
+            // Celebration for completion
+            if (completed === totalTopics) {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! You\'ve completed the entire C# roadmap! You\'re now ready to build amazing applications!');
+                }, 500);
+            }
+        }
+
+
+
+        // Initialize the roadmap
+        loadProgress();
+        updateProgress();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ff6722d6f1bc4f',t:'MTc1ODAxNTYzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
